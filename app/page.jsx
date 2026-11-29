@@ -248,7 +248,7 @@ export default function Home() {
                 >
                   BagXtra
                 </Link>
-                , and these days I'm also working on Qewordly v2.0.
+                . Lately, I've been working on Qewordly v2.0.
               </p>
               <p>
                 On my own time I build the tools I wish existed, like{' '}
