@@ -130,21 +130,7 @@ export default function ProjectsPage() {
                   data-cuelume-hover="tick"
                   data-cuelume-press
                 >
-                  <span className="flex items-start gap-2.5">
-                    {/* Dart Icon */}
-                    <svg
-                      className="w-3 h-3 text-text-primary group-hover:text-accent transition-colors shrink-0 mt-1"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <polygon points="21 3 3 10 11 13 14 21 21 3" />
-                    </svg>
-
+                  <span className="flex items-start">
                     <span className="flex flex-col">
                       <span className="font-sans font-bold text-[15px] sm:text-[16px] text-text-primary group-hover:text-accent transition-colors leading-tight">
                         {project.name}
