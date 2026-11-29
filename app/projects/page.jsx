@@ -19,6 +19,13 @@ export default function ProjectsPage() {
     )
   }
 
+  const handleRowClick = (e, originalIndex) => {
+    if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault()
+      handleOpenProject(originalIndex)
+    }
+  }
+
   const handleCloseProject = () => {
     setSelectedProject(null)
     if (
@@ -72,7 +79,7 @@ export default function ProjectsPage() {
           </div>
 
           {/* Page Title & Filter section */}
-          <div className="pb-6 border-b border-border/70">
+          <div className="pb-6">
             <h1 className="font-sans font-black text-[38px] sm:text-[44px] tracking-tight leading-[0.92] text-text-primary">
               All Projects
             </h1>
@@ -90,8 +97,8 @@ export default function ProjectsPage() {
                       aria-pressed={isActive}
                       className={`relative rounded px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
                         isActive
-                          ? 'text-text-primary bg-surface border border-border shadow-sm'
-                          : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover/60 border border-transparent'
+                          ? 'text-text-primary bg-surface shadow-sm'
+                          : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover/60'
                       }`}
                       data-cuelume-hover="tick"
                       data-cuelume-press
@@ -105,19 +112,21 @@ export default function ProjectsPage() {
           </div>
 
           {/* Project List */}
-          <div className="flex flex-col divide-y divide-border/60">
+          <div className="flex flex-col">
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project) => (
-                <motion.button
+                <motion.a
                   key={project.id}
-                  type="button"
                   layout
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.2 }}
+                  href={project.link || project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group w-full py-4 sm:py-5 flex items-start justify-between gap-3 cursor-pointer hover:bg-surface-hover/30 px-2 rounded -mx-2 transition-colors text-left"
-                  onClick={() => handleOpenProject(project.originalIndex)}
+                  onClick={(e) => handleRowClick(e, project.originalIndex)}
                   data-cuelume-hover="tick"
                   data-cuelume-press
                 >
@@ -150,7 +159,7 @@ export default function ProjectsPage() {
                     className="w-3.5 h-3.5 text-text-muted group-hover:text-accent transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 mt-1"
                     aria-hidden="true"
                   />
-                </motion.button>
+                </motion.a>
               ))}
             </AnimatePresence>
           </div>

@@ -6,8 +6,10 @@ export const projects = [
     kind: 'CLI',
     categories: ['Tools', 'Open Source'],
     github: 'https://github.com/CreatorLZ/pookoo',
+    article:
+      'https://dev.to/fathe__r/my-env-var-scanner-gave-my-own-app-a-0100-so-i-had-to-figure-out-why-57p7',
     description:
-      'Catches missing and leaked env variables before they reach production.',
+      'Catches missing and leaked env variables before they reach production. 3,000+ npm downloads.',
     details:
       'A zero-config CLI distributed globally via npm. It statically analyzes JavaScript/TypeScript codebases via Abstract Syntax Trees (AST) to build a knowledge graph of configuration dependencies, catching missing or leaked secrets before they hit production. Built as a pnpm monorepo.',
     skills: [
@@ -46,6 +48,7 @@ export const projects = [
     kind: 'PLATFORM',
     categories: ['Websites', 'Full Stack'],
     link: 'https://app.bagxtra.com',
+    actionText: 'Open website',
     description: 'Shop abroad, get it delivered by a traveler on your route.',
     image: '/bagxtra.png',
     details:
@@ -61,6 +64,28 @@ export const projects = [
       'Stripe',
     ],
     featured: true,
+  },
+  {
+    id: 'ideafundr',
+    name: 'Ideafundr',
+    tagline: 'AR PITCH PLATFORM',
+    categories: ['Websites', 'Frontend'],
+    image: '/ideafundr.webp',
+    link: 'https://ideafundr-seven.vercel.app/',
+    github: 'https://github.com/CreatorLZ/ideafundr',
+    description:
+      'Pitch your invention to investors using AR. Third place, I4G x SwiftXR Hackathon 2023.',
+    details:
+      'A platform where inventors showcase their work to potential investors using AR technology — letting them view and interact with prototypes in their physical space.',
+    skills: [
+      'React',
+      'Firebase',
+      'Context API',
+      'Styled-Components',
+      'AR',
+      'Swift-XR',
+      'JavaScript',
+    ],
   },
   {
     id: 'taskwise',
@@ -101,27 +126,6 @@ export const projects = [
     skills: ['React', 'TMDB API', 'Styled-Components', 'JavaScript'],
   },
   {
-    id: 'ideafundr',
-    name: 'Ideafundr',
-    tagline: 'AR PITCH PLATFORM',
-    categories: ['Websites', 'Frontend'],
-    image: '/ideafundr.webp',
-    link: 'https://ideafundr-seven.vercel.app/',
-    github: 'https://github.com/CreatorLZ/ideafundr',
-    description: 'Pitch your invention to investors using AR technology.',
-    details:
-      'A platform where inventors showcase their work to potential investors using AR technology — letting them view and interact with prototypes in their physical space.',
-    skills: [
-      'React',
-      'Firebase',
-      'Context API',
-      'Styled-Components',
-      'AR',
-      'Swift-XR',
-      'JavaScript',
-    ],
-  },
-  {
     id: 'silkywriters',
     name: 'Silkywriters',
     tagline: 'ACADEMIC & SCRIPT AGENCY',
@@ -133,18 +137,4 @@ export const projects = [
       'Official website for Silkywriters, a writing agency specialising in academic papers, research, and YouTube scripts.',
     skills: ['TypeScript', 'Tailwind CSS', 'React', 'Framer-motion'],
   },
-  {
-    id: 'wristy',
-    name: 'Wristy E-commerce',
-    tagline: 'WATCH E-COMMERCE STARTER',
-    categories: ['Websites', 'Frontend'],
-    link: 'https://vanilla-e-commerce.vercel.app/',
-    github: 'https://github.com/CreatorLZ/Vanilla-e-commerce',
-    description: 'Dark-themed e-commerce starter template for watches.',
-    image: '/wristy.webp',
-    details:
-      'Dark-themed watch e-commerce starter template built for watch brands. Clean UI, ready to extend.',
-    skills: ['HTML', 'CSS', 'JavaScript'],
-  },
 ]
-

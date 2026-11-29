@@ -82,6 +82,13 @@ export default function Home() {
     )
   }
 
+  const handleRowClick = (e, originalIndex) => {
+    if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault()
+      handleOpenProject(originalIndex)
+    }
+  }
+
   const handleCloseProject = () => {
     setSelectedProject(null)
     if (
@@ -120,8 +127,32 @@ export default function Home() {
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [])
 
+  const cleanUrl = (url) => url.split('?')[0]
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: {
+      '@type': 'Person',
+      name: 'Isaac Anyim',
+      alternateName: 'Isaac Chimaroke Anyim',
+      jobTitle: 'Software Engineer',
+      url: 'https://anyim.vercel.app/',
+      sameAs: [
+        cleanUrl(SOCIAL_LINKS.github),
+        cleanUrl(SOCIAL_LINKS.twitter),
+        cleanUrl(SOCIAL_LINKS.linkedin),
+        'https://dev.to/fathe__r',
+      ],
+    },
+  }
+
   return (
     <main className="w-full px-6 sm:px-8 pt-8 sm:pt-12 pb-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="max-w-[1024px] mx-auto md:pl-[21.4%]">
         <motion.div
           className="max-w-[480px]"
@@ -141,8 +172,8 @@ export default function Home() {
           {/* Statement / Bio */}
           <motion.section variants={itemVariants} className="pb-8">
             <p className="font-sans text-[15px] sm:text-[15.5px] font-normal text-text-secondary leading-[1.6]">
-              Software engineer. I design, build, and run things end
-              to end, from the first sketch to the server it runs on.
+              Software engineer. I design, build, and run things end to end,
+              from the first sketch to the server it runs on.
             </p>
           </motion.section>
 
@@ -188,24 +219,26 @@ export default function Home() {
             >
               EMAIL
             </a>
+            <span className="select-none text-text-muted">·</span>
+            <a
+              href="/resume"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-accent transition-colors"
+              data-cuelume-hover="tick"
+            >
+              RESUME
+            </a>
           </motion.section>
 
           {/* About */}
-          <motion.section
-            id="about"
-            variants={itemVariants}
-            className="pb-10"
-          >
+          <motion.section id="about" variants={itemVariants} className="pb-10">
             <h2 className="font-mono text-[10.5px] tracking-[0.16em] uppercase text-text-secondary mb-4 pb-0 font-normal">
               ABOUT
             </h2>
             <div className="space-y-4 font-sans text-[14px] sm:text-[14.5px] font-normal leading-[1.65] text-text-secondary">
               <p>
-                {greeting}. I build the whole product: the data model, the API,
-                the interface, and the deploy.
-              </p>
-              <p>
-                At Analaize Limited I led{' '}
+                {greeting}. I work at Analaize, where I led the build of{' '}
                 <Link
                   href={featuredById.bagxtra.link}
                   target="_blank"
@@ -214,9 +247,8 @@ export default function Home() {
                   data-cuelume-hover="tick"
                 >
                   BagXtra
-                </Link>{' '}
-                end to end. I'm currently auditing the Qewordly v1.9 codebase
-                and designing its v2.0 architecture.
+                </Link>
+                , and these days I'm also working on Qewordly v2.0.
               </p>
               <p>
                 On my own time I build the tools I wish existed, like{' '}
@@ -239,32 +271,31 @@ export default function Home() {
                 >
                   Chute
                 </Link>
-                , and publish them as open source. Away from the keyboard, I'm
-                exploring what's new in AI, playing drums, or lost in a good
-                book.
+                , and share them as open source. The rest of the time you'll find
+                me poking at whatever's new in AI, playing drums, or lost in a
+                good book.
               </p>
             </div>
           </motion.section>
 
           {/* Projects */}
-          <motion.section
-            variants={itemVariants}
-            className="pt-8 border-t border-border/70 pb-12"
-          >
+          <motion.section variants={itemVariants} className="pt-8 pb-12">
             <h2 className="font-mono text-[10.5px] tracking-[0.16em] uppercase text-text-secondary mb-4 pb-0 font-normal">
               PROJECTS
             </h2>
 
             <motion.div
-              className="flex flex-col divide-y divide-border/60 border-y border-border/60 mb-3"
+              className="flex flex-col mb-3"
               variants={listContainerVariants}
             >
               {featuredProjects.map((project) => (
-                <motion.button
+                <motion.a
                   key={project.id}
                   variants={rowVariants}
-                  type="button"
-                  onClick={() => handleOpenProject(project.originalIndex)}
+                  href={project.link || project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => handleRowClick(e, project.originalIndex)}
                   className="group flex items-start justify-between gap-6 py-5 text-left w-full cursor-pointer outline-none focus-visible:outline-accent"
                   data-cuelume-hover="tick"
                   data-cuelume-press
@@ -289,7 +320,7 @@ export default function Home() {
                       className="w-4 h-4 text-text-muted group-hover:text-accent transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
                   </span>
-                </motion.button>
+                </motion.a>
               ))}
             </motion.div>
 
@@ -308,15 +339,21 @@ export default function Home() {
             </motion.div>
           </motion.section>
 
-          {/* Skills */}
-          <motion.section
-            variants={itemVariants}
-            className="pt-8 border-t border-border/70"
-          >
+          <motion.section variants={itemVariants} className="pt-8 pb-12">
             <h2 className="font-mono text-[10.5px] tracking-[0.16em] uppercase text-text-secondary mb-4 pb-0 font-normal">
-              SKILLS
+              STACK
             </h2>
-            <p className="font-sans font-normal text-[14.5px] sm:text-[15px] leading-[1.6] text-text-primary">
+            <p className="font-sans font-normal text-[14.5px] sm:text-[15px] leading-[1.6] !text-text-primary">
+              TypeScript, React, Next.js, Tailwind CSS, Node.js, Express,
+              MongoDB, PostgreSQL, Prisma, Docker
+            </p>
+          </motion.section>
+
+          <motion.section variants={itemVariants} className="pt-8">
+            <h2 className="font-mono text-[10.5px] tracking-[0.16em] uppercase text-text-secondary mb-4 pb-0 font-normal">
+              MOTTO
+            </h2>
+            <p className="font-sans font-normal text-[14.5px] sm:text-[15px] leading-[1.6] !text-text-primary">
               I can make it happen.
             </p>
           </motion.section>

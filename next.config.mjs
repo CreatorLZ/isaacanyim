@@ -6,6 +6,9 @@ const nextConfig = {
   turbopack: {
     root: dirname(fileURLToPath(import.meta.url)),
   },
+  async rewrites() {
+    return [{ source: '/resume', destination: '/resume.pdf' }]
+  },
 };
 
 export default nextConfig;

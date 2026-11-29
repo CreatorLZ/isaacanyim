@@ -44,7 +44,7 @@ export default function ProjectDrawer({
         {project && (
           <motion.div
             key={selectedProject}
-            className="fixed top-0 right-0 w-full h-full md:w-1/2 z-50 bg-bg px-0 py-10 overflow-auto overflow-x-hidden pb-24 border-l border-border gap-5 font-sans"
+            className="fixed top-0 right-0 w-full h-full md:w-1/2 z-50 bg-bg px-0 py-10 overflow-auto overflow-x-hidden pb-24 gap-5 font-sans"
             initial="hidden"
             animate="visible"
             exit="exit"
@@ -68,7 +68,7 @@ export default function ProjectDrawer({
                 Back to projects
               </div>
             </div>
-            <hr className="pb-10 border-border" />
+            <div className="pb-8" />
             <p className="text-2xl font-bold font-sans text-text-primary pb-1 px-5">
               {project.name}
             </p>
@@ -105,7 +105,7 @@ export default function ProjectDrawer({
                 {project.skills.map((skill, skillIndex) => (
                   <span
                     key={skillIndex}
-                    className="w-fit inline-flex items-center rounded-md bg-surface border border-border px-2.5 py-1 text-xs font-mono text-text-primary ring-1 ring-inset ring-border"
+                    className="w-fit inline-flex items-center rounded-md bg-surface px-2.5 py-1 text-xs font-mono text-text-primary"
                   >
                     {skill}
                   </span>
@@ -162,29 +162,58 @@ export default function ProjectDrawer({
                 </Link>
               </div>
             )}
-            <div className="sticky -bottom-24 left-0 w-full h-fit p-5 bg-bg border-t border-border z-50">
-              <Link
-                href={project.link || project.github}
-                target="_blank"
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-md bg-surface border border-border text-text-primary text-sm font-semibold hover:border-text-muted transition-colors font-sans"
-                data-cuelume-hover="tick"
-              >
-                {project.link ? 'Open project' : 'View on GitHub'}
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={1.5}
-                  stroke="currentColor"
-                  className="w-4 h-4"
+            <div className={`sticky -bottom-24 left-0 w-full h-fit p-5 bg-bg z-50 ${project.article ? 'flex items-center gap-3' : ''}`}>
+              {(project.link || project.github) && (
+                <Link
+                  href={project.link || project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`flex items-center justify-center gap-2 py-3 rounded-md bg-surface text-text-primary text-sm font-semibold hover:bg-surface-hover transition-colors font-sans ${project.article ? 'flex-1' : 'w-full'}`}
+                  data-cuelume-hover="tick"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-                  />
-                </svg>
-              </Link>
+                  {project.actionText ||
+                    (project.link ? 'Open project' : 'View on GitHub')}
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={1.5}
+                    stroke="currentColor"
+                    className="w-4 h-4"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                    />
+                  </svg>
+                </Link>
+              )}
+              {project.article && (
+                <Link
+                  href={project.article}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 flex-1 py-3 rounded-md bg-surface text-text-primary text-sm font-semibold hover:bg-surface-hover transition-colors font-sans"
+                  data-cuelume-hover="tick"
+                >
+                  Read the write-up
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={1.5}
+                    stroke="currentColor"
+                    className="w-4 h-4"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                    />
+                  </svg>
+                </Link>
+              )}
             </div>
           </motion.div>
         )}

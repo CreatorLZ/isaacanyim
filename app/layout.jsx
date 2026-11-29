@@ -25,41 +25,36 @@ const spaceMono = localFont({
   display: 'swap',
 })
 
-// Metadata configuration
 export const metadata = {
   title: {
-    default: 'Isaac Anyim',
+    default: 'Isaac Anyim | Software Engineer',
     template: '%s — Isaac Anyim',
   },
-  description: 'Isaac Anyim | Software engineer and builder',
+  description: 'Isaac Anyim is a software engineer who designs, builds, and runs products end to end.',
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://isaacanyim-iota.vercel.app',
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://anyim.vercel.app',
   ),
-  keywords:
-    'Isaac Chimaroke Anyim, Frontend Developer, Software Developer React, Next.js, Web Development, Portfolio, Developer , Isaac, Isaac Anyim, node',
-  author: 'Isaac Chimaroke Anyim',
+  alternates: {
+    canonical: './',
+  },
+  keywords: 'Isaac Anyim, Isaac Chimaroke Anyim, Software Engineer, Full-Stack Developer, React, Next.js, Node.js, TypeScript',
+  authors: [{ name: 'Isaac Chimaroke Anyim' }],
   robots: 'index, follow',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://isaacanyim-iota.vercel.app/',
-    title: 'Isaac Chimaroke Anyim Portfolio Website',
-    description: 'Isaac Anyim | Fullstack Developer',
-    images: [
-      {
-        url: '/seo.png',
-        width: 1200,
-        height: 630,
-        alt: 'Isaac Chimaroke Anyim Portfolio',
-      },
-    ],
+    url: './',
+    title: 'Isaac Anyim | Software Engineer',
+    description: 'Isaac Anyim is a software engineer who designs, builds, and runs products end to end.',
+    images: [{ url: '/seo.png', width: 1200, height: 630, alt: 'Isaac Anyim, Software Engineer' }],
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@CreatorLZ',
-    title: 'Isaac Chimaroke Anyim | Portfolio',
-    description: 'Isaac Chimaroke Anyim | Fullstack Developer',
-    image: '/seo.png',
+    site: '@Fathe__r',
+    creator: '@Fathe__r',
+    title: 'Isaac Anyim | Software Engineer',
+    description: 'Isaac Anyim is a software engineer who designs, builds, and runs products end to end.',
+    images: ['/seo.png'],
   },
 }
 
@@ -95,7 +90,7 @@ export default function RootLayout({ children }) {
             toastOptions={{
               style: {
                 background: 'var(--surface)',
-                border: '1px solid var(--border)',
+                border: 'none',
                 color: 'var(--text-primary)',
                 borderRadius: '8px',
                 fontSize: '13px',
