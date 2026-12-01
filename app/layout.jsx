@@ -46,7 +46,7 @@ export const metadata = {
     url: './',
     title: 'Isaac Anyim | Software Engineer',
     description: 'Isaac Anyim is a software engineer who designs, builds, and runs products end to end.',
-    images: [{ url: '/seo.png', width: 1200, height: 630, alt: 'Isaac Anyim, Software Engineer' }],
+    images: [{ url: '/newogimage.png', width: 1348, height: 546, alt: 'Isaac Anyim, Software Engineer' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -54,7 +54,7 @@ export const metadata = {
     creator: '@Fathe__r',
     title: 'Isaac Anyim | Software Engineer',
     description: 'Isaac Anyim is a software engineer who designs, builds, and runs products end to end.',
-    images: ['/seo.png'],
+    images: ['/newogimage.png'],
   },
 }
 
