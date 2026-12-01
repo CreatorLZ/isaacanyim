@@ -6,6 +6,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import MouseTracker from './components/MouseTracker'
 import CuelumeInit from './components/CuelumeInit'
+import RobotWalker from './components/RobotWalker'
 import { Toaster } from 'sonner'
 
 const nunito = localFont({
@@ -83,6 +84,7 @@ export default function RootLayout({ children }) {
           </div>
           <MouseTracker />
           <CuelumeInit />
+          <RobotWalker />
           <Analytics />
           <Toaster
             position="bottom-right"
