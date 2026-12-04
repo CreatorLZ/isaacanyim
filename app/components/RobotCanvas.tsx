@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useCallback, useEffect, useRef } from 'react'
+import { Suspense, useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
@@ -21,6 +21,7 @@ const CANVAS_HEIGHT_PX = 200
 const CAMERA_ZOOM = CANVAS_HEIGHT_PX / TARGET_VISIBLE_HEIGHT
 const ROBOT_BASE_Y = -3.95
 const HORIZONTAL_MARGIN = 1.1
+const RIGHT_START_OFFSET = 2.2
 
 const WALK_SPEED = 5.0
 const RUN_SPEED = 11.0
@@ -72,6 +73,7 @@ function RobotModel() {
 
   const pointerNdcXRef = useRef(0)
   const hasPointerMovedRef = useRef(false)
+  const hasInitializedPosRef = useRef(false)
   const posXRef = useRef(0)
   const isRunningRef = useRef(false)
 
@@ -87,6 +89,16 @@ function RobotModel() {
   useEffect(() => {
     canvasWidthRef.current = size.width
   }, [size.width])
+
+  useLayoutEffect(() => {
+    if (hasInitializedPosRef.current) return
+    hasInitializedPosRef.current = true
+    const startX = Math.max(0, viewport.width / 2 - RIGHT_START_OFFSET)
+    posXRef.current = startX
+    if (groupRef.current) {
+      groupRef.current.position.x = startX
+    }
+  }, [viewport.width])
 
   const fadeToAction = useCallback((nextName: RobotAnim, forceRestart = false) => {
     const nextAction = actionsRef.current[nextName]
@@ -256,7 +268,7 @@ function RobotModel() {
     const maxOffset = Math.max(0, viewport.width / 2 - HORIZONTAL_MARGIN)
     const desiredX = hasPointerMovedRef.current
       ? pointerNdcXRef.current * (viewport.width / 2)
-      : 0
+      : Math.max(0, viewport.width / 2 - RIGHT_START_OFFSET)
     const clampedTargetX = Math.max(-maxOffset, Math.min(maxOffset, desiredX))
 
     // Keep current position inside bounds if the viewport narrows.
@@ -312,7 +324,7 @@ function RobotModel() {
   })
 
   return (
-    <group ref={groupRef} position={[0, ROBOT_BASE_Y, 0]}>
+    <group ref={groupRef} position-y={ROBOT_BASE_Y}>
       <primitive object={scene} />
     </group>
   )
